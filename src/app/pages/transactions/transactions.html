@@ -2,22 +2,60 @@
   <div class="card">
     <h3>Ajouter un mouvement</h3>
     <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()" class="inline-form">
-      <input type="number" formControlName="amount" placeholder="Montant">
-      <select formControlName="category_id">
-        <option value="">Catégorie</option>
-        <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+      
+      <input type="text" formControlName="description" placeholder="Description (ex: Courses, Salaire...)">
+
+      <input type="number" formControlName="amount" placeholder="0.00">
+
+      <select formControlName="type">
+        <option value="EXPENSE">Dépense</option>
+        <option value="INCOME">Revenu</option>
       </select>
-      <button type="submit">Enregistrer</button>
+
+      <select formControlName="category_id">
+        <option value="">Choisir une catégorie</option>
+        <option *ngFor="let c of categories" [value]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+
+      <button type="submit" [disabled]="transactionForm.invalid">Enregistrer</button>
     </form>
   </div>
+
   <div class="card">
-    <h3>Historique</h3>
-    <table>
-      <tr *ngFor="let t of list">
-        <td>{{ t.date | date:"dd/MM/yyyy" }}</td>
-        <td>{{ t.description }}</td>
-        <td [style.color]="t.type === 'income' ? 'green' : 'red'">{{ t.amount }} €</td>
-      </tr>
+    <h3>Historique des opérations</h3>
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Montant</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of list">
+          <td>{{ t.date | date:"dd/MM/yyyy" }}</td>
+          <td>{{ t.description }}</td>
+          
+          <td [style.color]="t.type === 'INCOME' ? '#2ecc71' : '#e74c3c'" style="font-weight: bold;">
+            {{ t.type === 'INCOME' ? '+' : '-' }} {{ t.amount }} €
+          </td>
+
+          <td>
+<button (click)="onDelete(t.id)" 
+        style="background-color: #fee2e2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.2s ease-in-out;"
+        onmouseover="this.style.backgroundColor='#fecaca'" 
+        onmouseout="this.style.backgroundColor='#fee2e2'">
+  Supprimer
+</button>          </td>
+        </tr>
+      </tbody>
     </table>
+
+    <div *ngIf="list.length === 0" style="text-align: center; padding: 20px; color: gray;">
+      Aucune transaction enregistrée.
+    </div>
   </div>
 </div>
