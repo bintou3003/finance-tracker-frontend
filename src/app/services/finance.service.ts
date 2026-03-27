@@ -5,16 +5,11 @@ import { Observable } from "rxjs";
 @Injectable({ providedIn: "root" })
 export class FinanceService {
   
-  // Base URL qui correspond au prefixe de ton Backend via le proxy
   private url = "/api"; 
 
   constructor(private http: HttpClient) {}
 
-  /**
-   * RÉCUPÉRATION DES DONNÉES
-   */
-
-  // Récupère les transactions d'un utilisateur spécifique
+  
   getTransactions(userId: number): Observable<any[]> { 
     return this.http.get<any[]>(`${this.url}/transactions/user/${userId}`); 
   }

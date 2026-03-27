@@ -45,10 +45,7 @@ export class AuthService {
     return (name && name !== "undefined") ? name : "Utilisateur"; 
   }
 
-  /**
-   * ✅ RÉPARATION : Méthode ajoutée pour corriger l'erreur 
-   * dans Dashboard et Transactions
-   */
+  
   getUser() {
     const id = this.getUserId();
     const fullName = this.getFullName();
@@ -59,7 +56,7 @@ export class AuthService {
     return null;
   }
 
-  // Déconnexion
+  
   logout() { 
     localStorage.clear(); 
     this.router.navigate(["/login"]); 

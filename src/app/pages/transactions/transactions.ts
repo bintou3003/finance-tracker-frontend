@@ -52,13 +52,12 @@ export class Transactions implements OnInit {
 
   onSubmit(): void {
     if (this.transactionForm.valid && this.userId) {
-      // Extraction et restructuration pour JPA
       const { category_id, ...rest } = this.transactionForm.value;
 
       const newTransaction = {
         ...rest,
-        user: { id: this.userId }, // Liaison utilisateur
-        category: { id: category_id }, // Transformation ID en objet Category
+        user: { id: this.userId }, 
+        category: { id: category_id }, 
         date: new Date().toISOString().split('T')[0]
       };
 
