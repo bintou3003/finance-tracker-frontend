@@ -1,0 +1,37 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  text-align: left;
+}
+
+.stat-label {
+  color: var(--slate-600);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 8px 0;
+  letter-spacing: -0.05em;
+}
+
+.progress-bg {
+  background: var(--slate-100);
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--primary), #818cf8);
+  height: 100%;
+  border-radius: 999px;
+}

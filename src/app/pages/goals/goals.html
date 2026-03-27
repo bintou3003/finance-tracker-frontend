@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Mes Objectifs d'Épargne</h2>
+  <div class="goals-list">
+    <div class="card" *ngFor="let goal of goalsList">
+      <h3>{{ goal.name }}</h3>
+      <p>Cible : {{ goal.target_amount }} €</p>
+      <p>Économisé : {{ goal.current_amount }} €</p>
+      
+      <div class="progress-bg">
+        <div class="progress-bar" 
+             [style.width.%]="(goal.current_amount / goal.target_amount) * 100">
+        </div>
+      </div>
+      <p style="text-align: right; font-size: 12px; margin-top: 5px;">
+        {{ (goal.current_amount / goal.target_amount) * 100 | number:'1.0-0' }}% atteint
+      </p>
+    </div>
+  </div>
+</div>

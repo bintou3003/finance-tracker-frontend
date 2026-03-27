@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Tableau de Bord</h2>
+
+  <div class="dashboard-grid">
+    <div class="card" style="border-left: 5px solid green;">
+      <h4>Revenus</h4>
+      <p style="font-size: 24px; font-weight: bold;">{{ income }} €</p>
+    </div>
+
+    <div class="card" style="border-left: 5px solid red;">
+      <h4>Dépenses</h4>
+      <p style="font-size: 24px; font-weight: bold;">{{ expense }} €</p>
+    </div>
+
+    <div class="card" style="border-left: 5px solid blue;">
+      <h4>Solde Actuel</h4>
+      <p style="font-size: 24px; font-weight: bold;">{{ income - expense }} €</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Aperçu des Objectifs</h3>
+    <div *ngFor="let g of goals" style="margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span>{{ g.name }}</span>
+        <span>{{ g.current_amount }}€ / {{ g.target_amount }}€</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" [style.width.%]="(g.current_amount / g.target_amount) * 100"></div>
+      </div>
+    </div>
+  </div>
+</div>

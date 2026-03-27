@@ -1,0 +1,11 @@
+<div class="auth-page">
+  <div class="card">
+    <h2>Inscription</h2>
+    <form [formGroup]="regForm" (ngSubmit)="onSubmit()">
+      <div class="field"><label>Nom complet</label><input formControlName="full_name"></div>
+      <div class="field"><label>Email</label><input formControlName="email" type="email"></div>
+      <div class="field"><label>Mot de passe</label><input formControlName="password" type="password"></div>
+      <button type="submit" [disabled]="regForm.invalid">S'inscrire</button>
+    </form>
+  </div>
+</div>
